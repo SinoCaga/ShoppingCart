@@ -1,0 +1,51 @@
+@model List<ShoppingCart.Models.CartItem>
+
+<h2>Your Cart</h2>
+
+
+@if (!Model.Any())
+{
+    <p>Your cart is empty.</p>
+}
+else
+{
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+            <th>Product</th>
+            <th>Price</th>
+            <th>Qty</th>
+            <th>Total</th>
+            <th>Action</th>
+            </tr>
+    </thead>
+
+        <tbody>
+        @foreach (var item in Model)
+        {
+            
+            <tr>
+            <td>@item.Name</td>
+            <td>R @item.Price</td>
+            <td>
+                <a href="/Cart/Decrease?id=@item.ProductId" class="btn btn-sm btn-warning">-</a>
+                @item.Quantity
+                <a href="/Cart/Increase?id=@item.ProductId" class="btn btn-sm btn-success">+</a>
+                </td>
+            <td>R @(item.Price * item.Quantity)</td>
+            <td>
+                <a href="/Cart/Remove?id=@item.ProductId" class="btn btn-danger btn-sm">
+                    Remove
+                </a>
+            </td>
+        </tr>
+        }
+        </tbody>
+    </table>
+    <h3 class="text-end">
+    Total: R @((ViewBag.Total ?? 0).ToString("0.00"))
+</h3>
+<a href="/Cart/Checkout" class="btn btn-primary w-100 mt-3">
+    Proceed to Checkout
+</a>
+}

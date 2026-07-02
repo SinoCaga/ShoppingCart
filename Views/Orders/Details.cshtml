@@ -1,0 +1,53 @@
+@model ShoppingCart.Models.Order
+
+<h2>Order #@Model.Id</h2>
+
+<p><strong>Date:</strong> @Model.OrderDate</p>
+<p>
+    <strong>Status:</strong>
+    <span class="badge bg-info">@Model.Status</span>
+</p>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Product</th>
+            <th>Price</th>
+            <th>Qty</th>
+            <th>Total</th>
+        </tr>
+    </thead>
+
+    <tbody>
+    @foreach (var item in Model.OrderItems)
+    {
+        <tr>
+            <td>@item.ProductName</td>
+            <td>R @item.Price</td>
+            <td>@item.Quantity</td>
+            <td>R @(item.Price * item.Quantity)</td>
+        </tr>
+    }
+    </tbody>
+</table>
+
+<h3 class="text-end">
+    Total: R @Model.TotalAmount
+</h3>
+<hr />
+
+<a href="/Orders/UpdateStatus/@Model.Id?status=Processing" class="btn btn-primary">
+    Mark Processing
+</a>
+
+<a href="/Orders/UpdateStatus/@Model.Id?status=Completed" class="btn btn-success">
+    Mark Completed
+</a>
+
+<a href="/Orders/UpdateStatus/@Model.Id?status=Cancelled" class="btn btn-danger">
+    Cancel Order
+</a>
+
+<a href="/Orders" class="btn btn-secondary">
+    Back to Orders
+</a>

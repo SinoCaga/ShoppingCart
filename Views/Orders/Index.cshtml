@@ -1,0 +1,36 @@
+@model List<ShoppingCart.Models.Order>
+
+<h2>Order History</h2>
+
+@if (!Model.Any())
+{
+    <p>No orders found.</p>
+}
+
+else
+{
+    @foreach (var order in Model)
+    {
+        <div class="card mb-3">
+            <div class="card-header">
+                <strong>
+                    <a href="/Orders/Details/@order.Id">
+                        Order #@order.Id
+                    </a>
+                </strong>
+
+                <span class="float-end">@order.OrderDate</span>
+            </div>
+
+            <div class="card-body">
+                <p>Total: R @order.TotalAmount</p>
+            </div>
+        </div>
+
+    <p>
+        <strong>Status:</strong>
+        <span class="badge bg-warning">@order.Status</span>
+    </p>
+    }
+    
+}

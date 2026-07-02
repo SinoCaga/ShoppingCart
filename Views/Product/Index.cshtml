@@ -1,0 +1,42 @@
+@model List<ShoppingCart.Models.Product>
+
+@{
+    ViewData["Title"] = "Products";
+}
+
+<h1 class="mb-4">Products</h1>
+
+@if (TempData["Message"] != null)
+{
+    <div class="alert alert-success">
+        @TempData["Message"]
+    </div>
+}
+                    
+<div class="row">
+    @foreach (var product in Model)
+    {
+        <div class="col-md-4 mb-4">
+            <div class="card shadow-sm">
+                
+                <img src="@product.ImageUrl" class="card-img-top" alt="@product.Name" />
+                
+                
+                <div class="card-body">
+                    <h5 class="card-title">@product.Name</h5>
+                    <p class="card-text">@product.Description</p>
+                    <h6 class="text-primary">R @product.Price</h6>
+
+                    <a href="/Cart/Add?id=@product.Id" class="btn btn-success w-100">
+                    Add to Cart
+                    </a>
+                    
+                </div>
+
+            </div>
+        </div>
+    }
+</div>
+<a href="/Cart" class="btn btn-primary mb-3">
+                        View Cart
+                    </a>
